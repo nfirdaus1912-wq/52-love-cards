@@ -12,7 +12,7 @@ Get-Content $envFile | ForEach-Object {
   if ($t -and -not $t.StartsWith("#") -and $t.Contains("=")) {
     $i = $t.IndexOf("=")
     $k = $t.Substring(0, $i).Trim()
-    $v = $t.Substring($i + 1).Trim()
+    $v = $t.Substring($i + 1).Trim() -replace '://', ':/$()/'
     $lines.Add("$k = $v")
   }
 }

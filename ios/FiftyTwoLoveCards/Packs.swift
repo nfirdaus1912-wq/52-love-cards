@@ -1,25 +1,8 @@
 import Foundation
 
 enum PackRepository {
-    static func localCatalog() -> RemoteCatalog {
-        bestOf(bundled(), loadCache())
-    }
-
-    static func bestOf(_ catalogs: RemoteCatalog?...) -> RemoteCatalog {
-        catalogs.compactMap { cat -> RemoteCatalog? in
-            guard let cat, !cat.packs.isEmpty else { return nil }
-            return cat
-        }
-        .max { a, b in
-            if a.version != b.version { return a.version < b.version }
-            let ac = a.packs.reduce(0) { $0 + $1.cards.count }
-            let bc = b.packs.reduce(0) { $0 + $1.cards.count }
-            return ac < bc
-        } ?? RemoteCatalog(version: 1, packs: [])
-    }
-
-    static func load() async -> RemoteCatalog {
-        bestOf(localCatalog(), await fetchRemote())
+    static func cached() -> RemoteCatalog {
+        loadCache() ?? StarterCatalog.catalog
     }
 
     static func fetchRemote() async -> RemoteCatalog? {
@@ -31,12 +14,17 @@ enum PackRepository {
         request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         do {
-            let (data, _) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                AppAnalytics.record("catalog_fetch", "HTTP \(http.statusCode)")
+                return nil
+            }
             let catalog = try JSONDecoder().decode(RemoteCatalog.self, from: data)
             guard !catalog.packs.isEmpty else { return nil }
             saveCache(catalog)
             return catalog
         } catch {
+            AppAnalytics.failure("catalog_fetch", error)
             return nil
         }
     }
@@ -53,22 +41,18 @@ enum PackRepository {
 
     private static func loadCache() -> RemoteCatalog? {
         guard let data = try? Data(contentsOf: cacheURL) else { return nil }
-        return try? JSONDecoder().decode(RemoteCatalog.self, from: data)
-    }
-
-    private static func bundled() -> RemoteCatalog {
-        guard let url = Bundle.main.url(forResource: "packs", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let catalog = try? JSONDecoder().decode(RemoteCatalog.self, from: data) else {
-            return RemoteCatalog(version: 1, packs: [])
+        do {
+            return try JSONDecoder().decode(RemoteCatalog.self, from: data)
+        } catch {
+            AppAnalytics.failure("catalog_parse", error)
+            return nil
         }
-        return catalog
     }
 
     static func flatten(_ catalog: RemoteCatalog, custom: [CustomCard]) -> [Card] {
         let remote = catalog.packs.flatMap { pack in
             pack.cards.map {
-                Card(id: $0.id, packId: pack.id, packName: pack.name, text: $0.text, mood: $0.mood, roundType: $0.roundType, intensity: $0.intensity, source: "remote")
+                Card(id: $0.id, packId: pack.id, packName: pack.name, text: $0.text, mood: $0.mood, roundType: $0.roundType, intensity: $0.intensity, source: "remote", highlight: $0.highlight, options: $0.options)
             }
         }
         let ours = custom.map { c in
@@ -89,12 +73,13 @@ enum DeckBuilder {
         case .mix: pool = scoped
         }
         let sourcePool = (pool.isEmpty ? scoped : pool).isEmpty ? all : (pool.isEmpty ? scoped : pool)
-        let fresh = sourcePool.filter { !used.contains($0.id) }
-        var source = (fresh.isEmpty ? sourcePool : fresh).shuffled()
-        if source.isEmpty { return [] }
+        if sourcePool.isEmpty { return [] }
+        let fresh = sourcePool.filter { !used.contains($0.id) }.shuffled()
+        let seen = sourcePool.filter { used.contains($0.id) }.shuffled()
+        let ordered = fresh + seen
         var cards: [Card] = []
         while cards.count < n {
-            cards.append(contentsOf: source)
+            cards.append(contentsOf: ordered)
         }
         cards = Array(cards.prefix(n))
         return cards.enumerated().map { PlayCard(card: $1, holderIsA: $0 % 2 == 0) }

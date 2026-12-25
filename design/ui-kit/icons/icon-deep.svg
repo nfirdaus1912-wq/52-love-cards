@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Deep">
+  <circle cx="64" cy="64" r="58" fill="#1e111e" stroke="#9c2755" stroke-width="4"/>
+  <!-- trunk -->
+  <path fill="none" stroke="#e2b764" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
+        d="M64 42v22"/>
+  <!-- canopy branches -->
+  <path fill="none" stroke="#e2b764" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+        d="M64 48c-8-8-16-10-22-8M64 50c8-9 17-11 24-8M64 54c-6-4-12-4-16-1M64 54c6-4 12-4 16-1"/>
+  <!-- roots -->
+  <path fill="none" stroke="#e2b764" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M64 64c-4 8-10 14-18 20M64 64c4 8 10 14 18 20M64 66c-2 10-6 16-8 22M64 66c2 10 6 16 8 22M64 68c-8 6-14 8-22 8M64 68c8 6 14 8 22 8"/>
+  <!-- stars at tips -->
+  <path fill="#e2b764" d="M42 36l1.3 3 3 1.3-3 1.3L42 44.9 40.7 41.9 37.7 40.6l3-1.3z"/>
+  <path fill="#e2b764" d="M86 34l1.3 3 3 1.3-3 1.3L86 42.9 84.7 39.9 81.7 38.6l3-1.3z"/>
+  <path fill="#f285a0" d="M64 28l1.5 3.4 3.4 1.5-3.4 1.5L64 37.8 62.5 34.4 59.1 32.9l3.4-1.5z"/>
+  <circle cx="46" cy="48" r="1.3" fill="#e2b764"/>
+  <circle cx="83" cy="50" r="1.3" fill="#e2b764"/>
+</svg>

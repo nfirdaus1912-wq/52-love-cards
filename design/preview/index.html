@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Night Pink — theme preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --tile: #121216;
+      --tile-edge: rgba(255, 61, 136, 0.18);
+      --pink: #ff3d88;
+      --pink-deep: #ff2e7a;
+      --pink-soft: #ff6ba3;
+      --card: #fffdfc;
+      --blush: #fff1f4;
+      --ink: #111114;
+      --muted: #8b8b93;
+      --ghost: #c8c8d0;
+      --skip: #1a1a1f;
+      --radius-tile: 28px;
+      --radius-card: 32px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #050506; color: #f5f5f7; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(255, 61, 136, 0.16), transparent 60%),
+        radial-gradient(700px 400px at 90% 10%, rgba(255, 46, 122, 0.08), transparent 55%),
+        #050506;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 { font-size: 34px; letter-spacing: -0.04em; line-height: 1.1; }
+    h1 span { color: var(--pink); }
+    .sub { color: var(--muted); margin-top: 8px; max-width: 560px; }
+
+    .badge {
+      border: 1px solid rgba(255, 61, 136, 0.35);
+      color: var(--pink-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .phone-switch { display: flex; gap: 8px; }
+
+    .seg {
+      background: #111114;
+      border: 1px solid #222;
+      color: var(--ghost);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg.active { background: var(--pink); border-color: var(--pink); color: white; }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: var(--bg);
+      border-radius: 44px;
+      padding: 18px 18px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px #1c1c22,
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 80px rgba(255, 61, 136, 0.08);
+    }
+
+    .screen { height: 100%; display: none; }
+    .screen.active { display: flex; flex-direction: column; }
+
+    /* Home */
+    .home-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 18px 6px 22px;
+    }
+    .home-title { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; }
+    .home-title em { color: var(--pink); font-style: normal; }
+    .home-tabs { display: flex; gap: 18px; color: #6d6d75; font-weight: 600; font-size: 15px; }
+    .home-tabs .on { color: #fff; position: relative; }
+    .home-tabs .on::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--pink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 4px 2px;
+    }
+
+    .tile {
+      height: 168px;
+      border-radius: var(--radius-tile);
+      background:
+        radial-gradient(120% 80% at 50% 120%, rgba(255, 61, 136, 0.55), transparent 55%),
+        linear-gradient(180deg, #17171c 0%, #101014 100%);
+      border: 1px solid var(--tile-edge);
+      position: relative;
+      padding: 18px 16px;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: inset 0 -28px 40px rgba(255, 46, 122, 0.12);
+    }
+    .tile:hover { transform: translateY(-2px); }
+    .tile .heart-ghost {
+      position: absolute; top: 12px; right: 14px; color: rgba(255,255,255,0.18); font-size: 14px;
+    }
+    .tile .meta { display: flex; align-items: center; gap: 6px; color: var(--pink); font-size: 12px; font-weight: 600; }
+    .tile h3 { font-size: 22px; margin-top: 10px; letter-spacing: -0.03em; }
+    .tile .go {
+      position: absolute; right: 14px; bottom: 14px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--pink); color: white;
+      display: grid; place-items: center; font-size: 14px;
+    }
+
+    /* Play */
+    .play-head {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      padding: 10px 4px 0;
+    }
+    .icon-btn {
+      width: 28px; height: 28px; border: 0; background: none; color: #ddd; font-size: 20px; cursor: pointer;
+    }
+    .play-title { text-align: center; font-weight: 700; }
+    .play-title .hot { color: var(--pink); }
+    .count { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .bar {
+      height: 6px; background: #1d1d22; border-radius: 99px; margin: 12px 4px 18px; overflow: hidden;
+    }
+    .bar > span {
+      display: block; height: 100%; width: 40%;
+      background: linear-gradient(90deg, var(--pink), var(--pink-deep));
+      border-radius: 99px;
+    }
+
+    .stack { position: relative; flex: 1; }
+    .shadow-card {
+      position: absolute; inset: 10px 10px auto 10px; height: 86%;
+      background: #2a2a30; border-radius: var(--radius-card); z-index: 0;
+    }
+    .card {
+      position: relative; z-index: 1;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius-card);
+      min-height: 470px;
+      padding: 18px 20px 8px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f4f1ef; border-radius: 99px; padding: 6px 10px;
+      font-size: 12px; font-weight: 700; color: #3a3a40;
+    }
+    .q {
+      margin: 22px 8px 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      text-align: center;
+    }
+    .q em { color: var(--pink); font-style: normal; }
+    .mascot {
+      margin-top: auto;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 70%, #ffe6ee 0%, #fffdfc 68%);
+      border-radius: 0 0 28px 28px;
+    }
+    .mascot img {
+      width: 230px;
+      height: 200px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .composer {
+      margin-top: 16px;
+      background: #16161b;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 8px 8px 8px 18px;
+      gap: 8px;
+    }
+    .composer input {
+      flex: 1; border: 0; background: none; color: white; font: inherit; outline: none;
+    }
+    .composer input::placeholder { color: #6f6f78; }
+    .send {
+      width: 42px; height: 42px; border: 0; border-radius: 50%;
+      background: var(--pink); color: white; cursor: pointer; font-size: 16px;
+    }
+
+    .actions { display: flex; gap: 12px; margin-top: 14px; }
+    .btn {
+      flex: 1; height: 54px; border-radius: 999px; border: 0; font: inherit;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn.skip { background: var(--skip); color: white; }
+    .btn.next { background: linear-gradient(90deg, #ff5a97, #ff2e7a); color: white; }
+
+    /* Side panel */
+    .panel { display: flex; flex-direction: column; gap: 22px; }
+    .card-panel {
+      background: #101014;
+      border: 1px solid #1d1d24;
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .card-panel h2 { font-size: 16px; margin-bottom: 14px; }
+    .tokens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .token { text-align: center; }
+    .swatch {
+      height: 52px; border-radius: 14px; border: 1px solid #2a2a32; margin-bottom: 6px;
+    }
+    .token small { color: var(--muted); font-size: 11px; display: block; }
+    .token b { font-size: 12px; }
+
+    .icons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .icon-card {
+      background: #18181d;
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+    .icon-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #fff1f4;
+    }
+    .icon-card span { display: block; margin-top: 8px; font-size: 12px; color: #d0d0d6; font-weight: 600; }
+
+    .app-icon {
+      width: 88px; height: 88px; border-radius: 22px; object-fit: cover;
+      box-shadow: 0 10px 30px rgba(255, 61, 136, 0.25);
+    }
+
+    .notes { color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .notes li { margin: 0 0 8px 18px; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; align-items: flex-start; }
+      .tokens, .icons { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="banner">
+      <div>
+        <div class="eyebrow">Design preview · live in iOS and Android</div>
+        <h1>Night <span>Pink</span></h1>
+        <p class="sub">Black glass tiles, hot-pink wave, cream question card, and a 3D clay mascot for each pack. Click a pack on the phone to try the play screen.</p>
+      </div>
+      <div class="badge">Tokens in shared/theme.md</div>
+    </div>
+
+    <div class="layout">
+      <div class="phone-wrap">
+        <div class="phone-switch">
+          <button class="seg active" data-screen="home">Home</button>
+          <button class="seg" data-screen="play">Play</button>
+        </div>
+        <div class="phone">
+          <section class="screen active" id="home">
+            <div class="home-top">
+              <div class="home-title">Select a <em>Pack</em></div>
+              <div class="home-tabs"><span>Create</span><span class="on">Game</span></div>
+            </div>
+            <div class="grid" id="pack-grid"></div>
+          </section>
+
+          <section class="screen" id="play">
+            <div class="play-head">
+              <button class="icon-btn" id="back" aria-label="Back">‹</button>
+              <div class="play-title"><span class="hot" id="pack-hot">Spicy</span> Questions</div>
+              <div class="count" id="count">2/5</div>
+            </div>
+            <div class="bar"><span id="bar"></span></div>
+            <div class="stack">
+              <div class="shadow-card"></div>
+              <article class="card">
+                <div class="card-top">
+                  <div class="chip" id="chip">🔥 Spicy</div>
+                  <span style="color:#bbb">•••</span>
+                </div>
+                <p class="q" id="question"></p>
+                <div class="mascot"><img id="mascot" alt="" /></div>
+              </article>
+            </div>
+            <div class="composer">
+              <input placeholder="Type your answer here..." />
+              <button class="send" aria-label="Send">➤</button>
+            </div>
+            <div class="actions">
+              <button class="btn skip" id="skip">↻  Skip</button>
+              <button class="btn next" id="next">Next →</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <section class="card-panel">
+          <h2>Theme tokens</h2>
+          <div class="tokens">
+            <div class="token"><div class="swatch" style="background:#070709"></div><b>#070709</b><small>App background</small></div>
+            <div class="token"><div class="swatch" style="background:#121216"></div><b>#121216</b><small>Pack tile</small></div>
+            <div class="token"><div class="swatch" style="background:#ff3d88"></div><b>#FF3D88</b><small>Accent pink</small></div>
+            <div class="token"><div class="swatch" style="background:#ff2e7a"></div><b>#FF2E7A</b><small>Pink deep</small></div>
+            <div class="token"><div class="swatch" style="background:#fffdfc"></div><b>#FFFDFC</b><small>Card fill</small></div>
+            <div class="token"><div class="swatch" style="background:#111114"></div><b>#111114</b><small>Ink</small></div>
+            <div class="token"><div class="swatch" style="background:#8b8b93"></div><b>#8B8B93</b><small>Muted</small></div>
+            <div class="token"><div class="swatch" style="background:#1a1a1f"></div><b>#1A1A1F</b><small>Skip / input</small></div>
+          </div>
+        </section>
+
+        <section class="card-panel">
+          <h2>App icon + pack mascots</h2>
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+            <img class="app-icon" src="assets/theme-app-icon.jpg" alt="App icon" />
+            <div class="notes">Black tile, pink flame, no wordmark. This would replace the current cream/rose chrome.</div>
+          </div>
+          <div class="icons" id="icon-grid"></div>
+        </section>
+
+        <section class="card-panel">
+          <h2>What this replaces</h2>
+          <ul class="notes">
+            <li>Current theme is warm burgundy <code>#2A1520</code> with gold sparkles and one shared card chrome.</li>
+            <li>New direction is true black + hot pink glass, plus a unique 3D mascot per pack.</li>
+            <li>Home tiles stay icon-light (small heart + name), matching your reference.</li>
+            <li>The apps keep the 1–10 score chips instead of the free-text answer box.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const packs = [
+      { id: "couple", name: "Couple", mascot: "assets/mascot-couple.jpg", icon: "❤️",
+        questions: [
+          "What made you <em>fall</em> for me the first time?",
+          "Which of my habits do you secretly <em>love</em>?",
+          "Where should we be in <em>five</em> years?"
+        ]},
+      { id: "soulmates", name: "Soulmates", mascot: "assets/mascot-soulmates.jpg", icon: "♾️",
+        questions: [
+          "When did you know we were <em>meant</em> to be?",
+          "What part of me feels like <em>home</em>?",
+          "What promise should we never <em>break</em>?"
+        ]},
+      { id: "deep", name: "Deep", mascot: "assets/mascot-deep.jpg", icon: "🌙",
+        questions: [
+          "What are you afraid to tell <em>anyone</em> else?",
+          "When do you feel most <em>seen</em> by me?",
+          "What wound are we still <em>healing</em> together?"
+        ]},
+      { id: "long-distance", name: "Long distance", mascot: "assets/mascot-long-distance.jpg", icon: "✈️",
+        questions: [
+          "What do you miss first when we're <em>apart</em>?",
+          "How should we say goodnight when we're <em>far</em>?",
+          "What trip should we plan <em>next</em>?"
+        ]},
+      { id: "spicy", name: "Spicy", mascot: "assets/spicy-flame-mascot.jpg", icon: "🔥",
+        questions: [
+          "If you had the chance to sleep with <em>any</em> celebrity, <em>who</em> would <em>it</em> be?",
+          "What is a fantasy you have never told <em>me</em>?",
+          "Where is the riskiest place you'd want to <em>kiss</em> me?"
+        ]},
+      { id: "wyr", name: "Would you rather", mascot: "assets/mascot-wyr.jpg", icon: "❓",
+        questions: [
+          "Would you rather replay our first date or skip to our <em>next</em> trip?",
+          "Would you rather text all day or one long call at <em>night</em>?",
+          "Would you rather be spoiled or do the <em>spoiling</em>?"
+        ]}
+    ];
+
+    const extras = [
+      { name: "Dares", src: "assets/mascot-dares.jpg" },
+      { name: "Our Cards", src: "assets/mascot-our-cards.jpg" }
+    ];
+
+    const grid = document.getElementById("pack-grid");
+    const iconGrid = document.getElementById("icon-grid");
+    let current = packs[4];
+    let index = 0;
+
+    function show(id) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("active", el.id === id));
+      document.querySelectorAll(".seg").forEach((el) => el.classList.toggle("active", el.dataset.screen === id));
+    }
+
+    function renderPlay() {
+      const total = current.questions.length;
+      index = ((index % total) + total) % total;
+      document.getElementById("pack-hot").textContent = current.name;
+      document.getElementById("chip").textContent = current.icon + "  " + current.name;
+      document.getElementById("question").innerHTML = current.questions[index];
+      document.getElementById("mascot").src = current.mascot;
+      document.getElementById("mascot").alt = current.name + " mascot";
+      document.getElementById("count").textContent = (index + 1) + "/" + total;
+      document.getElementById("bar").style.width = ((index + 1) / total * 100) + "%";
+    }
+
+    function openPack(pack) {
+      current = pack;
+      index = 0;
+      renderPlay();
+      show("play");
+    }
+
+    packs.forEach((pack) => {
+      const btn = document.createElement("button");
+      btn.className = "tile";
+      btn.innerHTML = `<span class="heart-ghost">♡</span>
+        <div class="meta">♥ pack</div>
+        <h3>${pack.name}</h3>
+        <span class="go">›</span>`;
+      btn.addEventListener("click", () => openPack(pack));
+      grid.appendChild(btn);
+
+      const card = document.createElement("div");
+      card.className = "icon-card";
+      card.innerHTML = `<img src="${pack.mascot}" alt="${pack.name}" /><span>${pack.name}</span>`;
+      iconGrid.appendChild(card);
+    });
+
+    extras.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "icon-card";
+      card.innerHTML = `<img src="${item.src}" alt="${item.name}" /><span>${item.name}</span>`;
+      iconGrid.appendChild(card);
+    });
+
+    document.querySelectorAll(".seg").forEach((el) => {
+      el.addEventListener("click", () => show(el.dataset.screen));
+    });
+    document.getElementById("back").addEventListener("click", () => show("home"));
+    document.getElementById("skip").addEventListener("click", () => { index += 1; renderPlay(); });
+    document.getElementById("next").addEventListener("click", () => { index += 1; renderPlay(); });
+
+    renderPlay();
+  </script>
+</body>
+</html>

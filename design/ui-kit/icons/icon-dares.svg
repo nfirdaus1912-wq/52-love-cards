@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Dares">
+  <circle cx="64" cy="64" r="58" fill="#1e111e" stroke="#9c2755" stroke-width="4"/>
+  <circle cx="64" cy="64" r="26" fill="none" stroke="#f285a0" stroke-width="3"/>
+  <circle cx="64" cy="64" r="16" fill="none" stroke="#f285a0" stroke-width="3"/>
+  <circle cx="64" cy="64" r="6.5" fill="#f285a0"/>
+  <!-- arrow ↘︎ to ↖︎ -->
+  <g fill="#e2b764" stroke="#e2b764" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 88L88 40" fill="none"/>
+    <path d="M80 38h10v10" fill="none"/>
+    <path d="M88 40l-10 3 7 7z" stroke="none"/>
+    <path d="M38 78l6 6" fill="none"/>
+    <path d="M44 78l6 6" fill="none"/>
+  </g>
+  <!-- arrow ↙︎ to ↗︎ -->
+  <g fill="#e2b764" stroke="#e2b764" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 40L88 88" fill="none"/>
+    <path d="M38 40h10v10" fill="none"/>
+    <path d="M40 40l10 3-7 7z" stroke="none"/>
+    <path d="M78 84l6 6" fill="none"/>
+    <path d="M84 78l6 6" fill="none"/>
+  </g>
+</svg>

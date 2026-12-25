@@ -18,6 +18,8 @@ struct RemoteCard: Codable, Identifiable {
     var mood: String
     var roundType: String
     var intensity: String
+    var highlight: String?
+    var options: [String]?
 }
 
 struct Card: Identifiable {
@@ -29,6 +31,8 @@ struct Card: Identifiable {
     var roundType: String
     var intensity: String
     var source: String
+    var highlight: String? = nil
+    var options: [String]? = nil
 }
 
 enum Mode: String, CaseIterable, Identifiable {
@@ -54,5 +58,23 @@ struct CustomCard: Codable, Identifiable {
 }
 
 enum Screen {
-    case splash, onboarding, home, settings, privacy, terms, packDetail, create, setup, play, recap
+    case splash, onboarding, home, settings, privacy, terms, howTo, packDetail, create, setup, play, recap, paywall
+
+    var label: String {
+        switch self {
+        case .splash: return "splash"
+        case .onboarding: return "onboarding"
+        case .home: return "home"
+        case .settings: return "settings"
+        case .privacy: return "privacy"
+        case .terms: return "terms"
+        case .howTo: return "how_to"
+        case .packDetail: return "pack"
+        case .create: return "create"
+        case .setup: return "setup"
+        case .play: return "play"
+        case .recap: return "recap"
+        case .paywall: return "paywall"
+        }
+    }
 }

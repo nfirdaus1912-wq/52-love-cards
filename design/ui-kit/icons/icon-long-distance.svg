@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Long Distance">
+  <circle cx="64" cy="64" r="58" fill="#1e111e" stroke="#9c2755" stroke-width="4"/>
+  <!-- globe -->
+  <circle cx="64" cy="66" r="24" fill="none" stroke="#e2b764" stroke-width="2.6"/>
+  <ellipse cx="64" cy="66" rx="10" ry="24" fill="none" stroke="#e2b764" stroke-width="1.8"/>
+  <path fill="none" stroke="#e2b764" stroke-width="1.8" d="M40 66h48M44 54h40M44 78h40"/>
+  <!-- flight path -->
+  <path fill="none" stroke="#f285a0" stroke-width="2" stroke-dasharray="3 3.5" stroke-linecap="round"
+        d="M42 86c18-28 46-36 56-18"/>
+  <!-- pins -->
+  <g fill="#f285a0" stroke="#9c2755" stroke-width="1">
+    <path d="M44 84c0-4.2 3.2-7.2 7.2-7.2S58.4 79.8 58.4 84c0 5-7.2 11-7.2 11S44 89 44 84z"/>
+    <circle cx="51.2" cy="83.4" r="2.1" fill="#1e111e" stroke="none"/>
+    <path d="M86 52c0-4.2 3.2-7.2 7.2-7.2S100.4 47.8 100.4 52c0 5-7.2 11-7.2 11S86 57 86 52z"/>
+    <circle cx="93.2" cy="51.4" r="2.1" fill="#1e111e" stroke="none"/>
+  </g>
+</svg>

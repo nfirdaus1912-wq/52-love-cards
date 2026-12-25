@@ -30,14 +30,14 @@
 	</array>
 	<key>PACKS_URL</key>
 	<string>$(PACKS_URL)</string>
-	<key>IAP_PRODUCT_3DAY</key>
-	<string>$(IAP_PRODUCT_3DAY)</string>
 	<key>IAP_PRODUCT_7DAY</key>
 	<string>$(IAP_PRODUCT_7DAY)</string>
 	<key>IAP_PRODUCT_MONTHLY</key>
 	<string>$(IAP_PRODUCT_MONTHLY)</string>
 	<key>IAP_PRODUCT_YEARLY</key>
 	<string>$(IAP_PRODUCT_YEARLY)</string>
+	<key>IAP_PRODUCT_LIFETIME</key>
+	<string>$(IAP_PRODUCT_LIFETIME)</string>
 	<key>TERMS_URL</key>
 	<string>$(TERMS_URL)</string>
 	<key>PRIVACY_URL</key>

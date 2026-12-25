@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Our Cards">
+  <circle cx="64" cy="64" r="58" fill="#1e111e" stroke="#9c2755" stroke-width="4"/>
+  <!-- back card -->
+  <rect x="44" y="40" width="34" height="46" rx="4" fill="#1e111e" stroke="#e2b764" stroke-width="2" transform="rotate(-8 61 63)"/>
+  <!-- front card -->
+  <rect x="50" y="38" width="34" height="46" rx="4" fill="#f7efe4" stroke="#e2b764" stroke-width="2.2"/>
+  <!-- pencil -->
+  <g transform="rotate(38 78 78)">
+    <rect x="70" y="60" width="6" height="28" rx="1.2" fill="#e2b764"/>
+    <path fill="#f285a0" d="M70 88h6l-3 8z"/>
+    <rect x="70" y="56" width="6" height="6" rx="1" fill="#9c2755"/>
+  </g>
+  <!-- NEW badge -->
+  <g transform="translate(86 22)">
+    <path fill="#e2b764" d="M16 16l4-9 4 9 9 4-9 4-4 9-4-9-9-4z"/>
+    <text x="16" y="19" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="6.5" font-weight="700" fill="#1e111e">NEW</text>
+  </g>
+</svg>

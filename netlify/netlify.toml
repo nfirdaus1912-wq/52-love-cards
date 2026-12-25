@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+
+[[headers]]
+  for = "/packs.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "no-store, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"

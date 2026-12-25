@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Would You Rather">
+  <circle cx="64" cy="64" r="58" fill="#1e111e" stroke="#9c2755" stroke-width="4"/>
+  <!-- beam -->
+  <path fill="none" stroke="#e2b764" stroke-width="3.2" stroke-linecap="round" d="M28 58h72"/>
+  <!-- fulcrum -->
+  <path fill="none" stroke="#e2b764" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M64 58v28M52 96h24"/>
+  <path fill="#e2b764" d="M64 58l-8 14h16z"/>
+  <!-- left plate -->
+  <path fill="none" stroke="#e2b764" stroke-width="2.4" stroke-linecap="round" d="M40 58v10"/>
+  <path fill="none" stroke="#e2b764" stroke-width="2.6" stroke-linecap="round" d="M26 72c0 8 6.5 12 14 12s14-4 14-12"/>
+  <!-- right plate -->
+  <path fill="none" stroke="#e2b764" stroke-width="2.4" stroke-linecap="round" d="M88 58v10"/>
+  <path fill="none" stroke="#e2b764" stroke-width="2.6" stroke-linecap="round" d="M74 72c0 8 6.5 12 14 12s14-4 14-12"/>
+  <!-- question mark -->
+  <text x="40" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#f285a0">?</text>
+</svg>

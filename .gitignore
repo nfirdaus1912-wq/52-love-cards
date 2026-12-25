@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate
+captures/
+.cxx/
+.kotlin/
+.cursor/
+graphify-out/
+android/graphify-out/
